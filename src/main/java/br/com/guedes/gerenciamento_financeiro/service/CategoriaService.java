@@ -79,4 +79,16 @@ public class CategoriaService {
     private CategoriaResponse mapToResponse(Categoria categoria) {
         return new CategoriaResponse(categoria.getId(), categoria.getNome());
     }
+
+    @Transactional
+public void deletarCategoria(Long id) {
+    Categoria categoria = categoriaRepository.findById(id)
+            .orElseThrow(() -> new IllegalArgumentException("Categoria com o ID " + id + " não encontrada."));
+
+    if ("Outros".equalsIgnoreCase(categoria.getNome().trim())) {
+        throw new IllegalArgumentException("A categoria Outros não pode ser excluída.");
+    }
+
+    categoriaRepository.delete(categoria);
+}
 }

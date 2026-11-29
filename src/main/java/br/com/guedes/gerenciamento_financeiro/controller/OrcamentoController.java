@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+
 @RestController
 @RequestMapping("/v1/orcamentos")
 public class OrcamentoController {
@@ -30,5 +31,19 @@ public class OrcamentoController {
     public ResponseEntity<List<OrcamentoResponseDto>> listarOrcamentosDoMes(@PathVariable String mesAno) {
         List<OrcamentoResponseDto> relatorio = orcamentoService.calcularOrcamentosDoMes(mesAno);
         return ResponseEntity.ok(relatorio);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Orcamento> atualizarOrcamento(
+        @PathVariable Long id,
+        @RequestBody Orcamento orcamento) {
+    Orcamento atualizado = orcamentoService.atualizar(id, orcamento);
+    return ResponseEntity.ok(atualizado);
+}
+
+    @DeleteMapping ("/{id}")
+    public ResponseEntity<Void> deletarOrcamento(@PathVariable Long id) {
+        orcamentoService.deletar(id);
+        return ResponseEntity.noContent().build();
     }
 }

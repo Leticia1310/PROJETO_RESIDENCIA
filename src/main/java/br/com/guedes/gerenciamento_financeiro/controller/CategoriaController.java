@@ -40,4 +40,10 @@ public class CategoriaController {
     public ResponseEntity<CategoriaResponse> editarCategoria(@PathVariable Long id, @Valid @RequestBody CategoriaRequest request) {
         return ResponseEntity.ok(categoriaService.editarCategoria(id, request));
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletarCategoria(@PathVariable Long id) {
+        categoriaService.deletarCategoria(id);
+        return ResponseEntity.noContent().build();
+    }
 }

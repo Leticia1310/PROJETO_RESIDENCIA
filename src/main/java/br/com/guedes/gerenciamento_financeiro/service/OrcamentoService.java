@@ -59,7 +59,7 @@ public class OrcamentoService {
                         .multiply(BigDecimal.valueOf(100))
                         .doubleValue();
             }
-
+            
             
             String statusConsumo;
             if (percentualUtilizado > 100.0) {
@@ -90,4 +90,33 @@ public class OrcamentoService {
     public Orcamento salvar(Orcamento orcamento) {
         return orcamentoRepository.save(orcamento);
     }
+
+    public Orcamento atualizar(Long id, Orcamento dadosAtualizados) {
+    Orcamento existente = orcamentoRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Orçamento não encontrado com id: " + id));
+
+    if (dadosAtualizados.getValorLimite() != null) {
+        if (dadosAtualizados.getValorLimite().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("O valor limite deve ser maior que zero.");
+        }
+        existente.setValorLimite(dadosAtualizados.getValorLimite());
+    }
+
+    if (dadosAtualizados.getMesAno() != null && !dadosAtualizados.getMesAno().isBlank()) {
+        existente.setMesAno(dadosAtualizados.getMesAno());
+    }
+
+    if (dadosAtualizados.getCategoria() != null) {
+        existente.setCategoria(dadosAtualizados.getCategoria());
+    }
+
+    return orcamentoRepository.save(existente);
+}
+
+public void deletar(Long id) {
+    Orcamento existente = orcamentoRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Orçamento não encontrado com id: " + id));
+
+    orcamentoRepository.delete(existente);
+}
 }
